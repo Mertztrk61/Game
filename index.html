@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Wars</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+
+        <div id="ui-layer">
+            <button id="pause-btn" class="hidden">⏸</button>
+
+            <div id="selection-screen">
+                <h1>COLOR WARS</h1>
+
+                <div class="section">
+                    <h3>1. Select Map</h3>
+                    <div class="map-options">
+                        <button class="map-btn selected" data-map="four_corners">Classic (4)</button>
+                        <button class="map-btn" data-map="duel">Duel (1v1)</button>
+                        <button class="map-btn" data-map="hexagon">Hexagon (6)</button>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>2. Choose Faction</h3>
+                    <div class="cards-container">
+                        <!-- Original 4 -->
+                        <div class="card green" data-color="green">
+                            <h2>Swarm</h2>
+                            <div class="stat">Fast Spawn, Low HP</div>
+                        </div>
+                        <div class="card black" data-color="black">
+                            <h2>Tank</h2>
+                            <div class="stat">High HP, Slow</div>
+                        </div>
+                        <div class="card red" data-color="red">
+                            <h2>Aggro</h2>
+                            <div class="stat">High Damage</div>
+                        </div>
+                        <div class="card blue" data-color="blue">
+                            <h2>Balanced</h2>
+                            <div class="stat">All-rounder</div>
+                        </div>
+                        <!-- New 4 -->
+                        <div class="card yellow" data-color="yellow">
+                            <h2>Glass Cannon</h2>
+                            <div class="stat">High Dmg, Low HP</div>
+                        </div>
+                        <div class="card purple" data-color="purple">
+                            <h2>Vampire</h2>
+                            <div class="stat">Lifesteal? Regen</div>
+                        </div>
+                        <div class="card orange" data-color="orange">
+                            <h2>Kamikaze</h2>
+                            <div class="stat">Fast RAM</div>
+                        </div>
+                        <div class="card cyan" data-color="cyan">
+                            <h2>Sniper</h2>
+                            <div class="stat">Long Range</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="pause-menu" class="hidden">
+                <h1>PAUSED</h1>
+                <div class="menu-buttons">
+                    <button id="resume-btn">Resume</button>
+                    <button id="restart-pause-btn">Restart</button>
+                    <button id="quit-btn">Quit to Menu</button>
+                </div>
+            </div>
+
+            <div id="hud" class="hidden">
+                <div id="status-bar">
+                    <div class="status-item">HP: <span id="player-hp">100</span>%</div>
+                    <div class="status-item" style="color:#FFD700">Gold: <span id="player-gold">0</span></div>
+                    <div class="status-item">Enemies: <span id="enemy-count">3</span></div>
+                </div>
+
+                <div id="shop-panel">
+                    <button class="shop-btn" id="buy-unit-btn" title="Spawn 1 Unit">
+                        <div>+Unit</div>
+                        <div class="cost">50g</div>
+                    </button>
+                    <button class="shop-btn" id="upg-speed-btn" title="Spawn Rate +10%">
+                        <div>⚡ Speed</div>
+                        <div class="cost">200g</div>
+                    </button>
+                    <button class="shop-btn" id="upg-power-btn" title="Dmg/HP +10%">
+                        <div>💪 Power</div>
+                        <div class="cost">300g</div>
+                    </button>
+                    <button class="shop-btn" id="build-outpost-btn" title="Build Outpost">
+                        <div>🏰 Tower</div>
+                        <div class="cost">500g</div>
+                    </button>
+                </div>
+            </div>
+
+            <div id="game-over-screen" class="hidden">
+                <h1 id="game-result-title">VICTORY</h1>
+                <button id="restart-btn">Play Again</button>
+            </div>
+        </div>
+    </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+</body>
+
+</html>
